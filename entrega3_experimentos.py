@@ -1,11 +1,3 @@
-# Entrega 3 - Experimentos: validación cruzada y comparación de modelos
-# Ejecutar: python entrega3_experimentos.py   (necesita preparar_datos.py
-# y diabetic_data.csv en la misma carpeta). Tarda varios minutos.
-#
-# Compara: regresión logística y perceptrón multicapa con 8, 32 y 64
-# neuronas ocultas, con validación cruzada de 5 particiones AGRUPADA por
-# paciente. Métrica: sensibilidad (recall) de la clase 'reingreso <30 días'.
-
 import warnings
 import numpy as np
 import pandas as pd
@@ -46,9 +38,7 @@ def crear_modelo(nombre):
 nombres = ["Regresion logistica", "Perceptron 8", "Perceptron 32", "Perceptron 64"]
 metricas = {n: [] for n in nombres}   # sensibilidad de cada partición
 
-# ---------------------------------------------------------------
-# VALIDACIÓN CRUZADA AGRUPADA POR PACIENTE (5 particiones)
-# ---------------------------------------------------------------
+# VALIDACIÓN CRUZADA AGRUPADA POR PACIENTE
 for k, (i_tr, i_te) in enumerate(GroupKFold(n_splits=5).split(X, y, grupos)):
     print("Partición", k + 1, "de 5 ...")
     escalador = StandardScaler()
@@ -67,9 +57,6 @@ for k, (i_tr, i_te) in enumerate(GroupKFold(n_splits=5).split(X, y, grupos)):
         pred = (prob >= 0.5).astype(int)
         metricas[nombre].append(recall_score(y_te, pred))
 
-# ---------------------------------------------------------------
-# TABLA: SENSIBILIDAD, MEDIA ± DESVIACIÓN TÍPICA DE LAS 5 PARTICIONES
-# ---------------------------------------------------------------
 filas = []
 for nombre in nombres:
     v = metricas[nombre]
