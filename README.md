@@ -38,14 +38,6 @@ El fichero de datos **no está incluido en el repositorio**. Hay que descargarlo
 | `articulo/` | Artículo final (Word, LaTeX, referencias y figuras) |
 | `requirements.txt` | Librerías necesarias |
 
-## Requisitos e instalación
-
-Python 3 (el código se ha ejecutado con Python 3.14). Instalar las librerías:
-
-```
-pip install -r requirements.txt
-```
-
 ## Cómo reproducir los resultados
 
 1. Descargar `diabetic_data.csv` y colocarlo junto a los scripts.
