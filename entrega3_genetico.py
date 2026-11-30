@@ -1,10 +1,3 @@
-# Entrega 3 - Algoritmo genético para seleccionar variables
-# Ejecutar: python entrega3_genetico.py   (tarda unos minutos)
-#
-# Cada individuo es una lista de 0/1 (una por variable): 1 = usar la variable.
-# Fitness = sensibilidad de una regresión logística en validación
-#           - una pequeña penalización por usar muchas variables.
-
 import warnings
 import numpy as np
 from sklearn.model_selection import GroupShuffleSplit
@@ -84,9 +77,6 @@ for gen in range(1, GENERACIONES + 1):
 mejor = poblacion[np.argmax(valores)]
 cols = np.where(mejor == 1)[0]
 
-# ---------------------------------------------------------------
-# COMPARACIÓN FINAL EN EL TEST: todas las variables vs seleccionadas
-# ---------------------------------------------------------------
 esc = StandardScaler().fit(X[i_tr])
 X_tr, X_te = esc.transform(X[i_tr]), esc.transform(X[i_te])
 y_tr, y_te = y[i_tr], y[i_te]
