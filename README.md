@@ -1,7 +1,7 @@
 # Entrega3
 # Predicción de reingresos hospitalarios tempranos en pacientes con diabetes
 
-Proyecto final de **Aprendizaje Automático** · Grado en Ingeniería Matemática · Universidad Francisco de Vitoria · Curso 2025–2026
+Proyecto final de **Aprendizaje Automático** · Grado en Ingeniería Matemática · Universidad Francisco de Vitoria · Curso 2026-2027
 
 **Autoras:** Alejandra Álvarez, Claudia de la Serna y Catalina Lara
 
